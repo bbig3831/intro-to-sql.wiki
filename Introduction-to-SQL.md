@@ -29,11 +29,54 @@ The **Structured Query Language**, or SQL, is a standardized programming languag
 
 ## 2. Selecting data from database tables
 
+In order to start working with databases and the data within their tables, you'll need to be familiar with a slew of SQL keywords. Let's walk through what they are and how they work.
+
+## Example schema
+
+Here is the layout of the example schema and tables we will be using in the course.
+
 ### SELECT keyword
 
+The `SELECT` keyword is **the single most important SQL keyword you can know**. It is the heart and soul of any SQL query you write. Often coming along for the ride with `SELECT` is the special character `*`. This means **"all columns"**; you can use it if you don't want to specify the fields/columns you want to pull from a table. So instead of writing `SELECT name, address, city, ...`, you can just write `SELECT *`.
+
+ `SELECT` is how you grab data from a database table, which brings us to our next keyword...
+
 ### FROM keyword
+
+If you want to `SELECT` data, you'll want to select it **_from_** a specific source. Let's say you're interested in customer data: you'll probably want to pull from a `customers` table. Or if you're looking at medical data, you may want to pull from a `surgeries` table. The `FROM` keyword identifies the database **table** from which you want to select data.
+
+```SQL
+SELECT *
+FROM customers;
+```
+
 ### SELECT DISTINCT
+
+`SELECT DISTINCT` does exactly what you probably think it does: it retrieves only the **unique** or **distinct** values for a particular field in a particular table.
+
+Imagine you're an artist who sells 10 different paintings. You'd like to know which paintings people are buying. We can write the following query to figure this out.
+
+```SQL
+SELECT DISTINCT painting
+FROM orders;
+```
+
+You might find that people are buying all your paintings...or maybe they're only buying 2 or 3!
+
 ### LIMIT keyword
+
+It's very common to have database tables with millions or even billions of rows. In these cases, you may not be interested in the individual data but rather _what the data looks like_. This is there the `LIMIT` keyword comes in. Just like `DISTINCT`, the `LIMIT` keyword does exactly what you might expect it would do: it limits the results of your query to a specified subset of the entire table.
+
+Using the `orders` table from above, we can get a sense of the data with the following query:
+
+```SQL
+SELECT *
+FROM orders
+LIMIT 50; -- Only select the first 50 rows
+```
+
+This subset of data allows us to explore what the `orders` table and data look like without having to worry about returning millions and millions of rows. The `LIMIT` keyword is useful in the first stages of data analysis.
+
 ### ORDER BY clause
 
 ## 3. Filtering data
