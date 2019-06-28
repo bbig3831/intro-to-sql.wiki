@@ -79,6 +79,32 @@ This subset of data allows us to explore what the `orders` table and data look l
 
 ### ORDER BY clause
 
+The `ORDER BY` clause allows you sort data in ascending or descending order across one or more columns. (If you have experience with Microsoft Excel, this is similar to the "filter" functionality.) Suppose you want to look at a list of customers in alphabetical order. We could write the following query.
+
+```SQL
+SELECT customer_name
+FROM customers
+ORDER BY customer_name ASC; -- Sorted A-Z, use ORDER BY ... DESC to sort Z-A
+```
+
+Or if you wanted to see the largest orders to date, we could write:
+
+```SQL
+SELECT order_amount
+FROM orders
+ORDER BY order_amount DESC
+LIMIT 100;
+```
+
+Or if we wanted to see the largest orders for each customer, we could write:
+
+```SQL
+SELECT customer_name, 
+FROM orders
+ORDER BY customer_name ASC, order_amount DESC
+LIMIT 100;
+```
+
 ## 3. Filtering data
 
 ### WHERE clause
