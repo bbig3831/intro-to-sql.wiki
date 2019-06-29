@@ -107,12 +107,76 @@ LIMIT 100;
 
 ## 3. Filtering data
 
+Where SQL starts to get really powerful is when you start looking at subsets of data. Patients over the age of 65, orders over $100, days with temperatures below freezing: these are all examples of data sets you can construct by filtering tables in your database. And filtering data starts with SQL's `WHERE` clause.
+
 ### WHERE clause
-### AND keyword
-### OR keyword
-### IN keyword
-### LIKE keyword
-### BETWEEN keyword
+
+You can use the `WHERE` clause in SQL to select a subset of data based on one or more logical conditions. This condition will evaluate to `TRUE` or `FALSE` for every row in the table and the relevant rows will be returned by your query.
+
+```SQL
+SELECT *
+FROM orders
+WHERE order_amount > 100;
+```
+
+```SQL
+SELECT *
+FROM patients
+WHERE age < 18;
+```
+
+```SQL
+SELECT *
+FROM customers
+WHERE name = 'John Smith';
+```
+#### AND keyword
+
+The `AND` keyword is one way of filtering by multiple logical conditions. All conditions combined with an `AND` keyword must evaluate to `TRUE` for the entire expression to be true. For example, let's say you're interested in male patients under the age of 30.
+
+```SQL
+SELECT *
+FROM patients
+WHERE sex = 'Male'
+    AND age < 30;
+```
+
+#### OR keyword
+
+```SQL
+SELECT *
+FROM customers
+WHERE zip_code = '22201'
+    OR zip_code = '22203';
+```
+
+#### IN keyword
+
+```SQL
+SELECT *
+FROM customers
+WHERE zip_code IN ('22201','22203');
+```
+
+#### LIKE keyword
+
+The `LIKE` keyword is used for pattern matching with strings. You can use it to search text fields for words contain specific characters or words. The two special characters that can be used with `LIKE` are the percentage sign `%`, which matches 0 or more instances of any given character, and the underscore `_`, which matches a single instance of any given character. These special characters are often called **wildcards**.
+
+This query searches for any senators whose first name begins with `Ben`. The `%` wildcard at the end means it will match the following, for example: `Ben`, `Benji`, `Benjamin`.
+
+```SQL
+SELECT *
+FROM senators
+WHERE first_name LIKE 'Ben%';
+```
+
+```SQL
+SELECT *
+FROM senators
+WHERE first_name LIKE '_en%';
+```
+
+#### BETWEEN keyword
 
 ## 4. Aggregating data
 
