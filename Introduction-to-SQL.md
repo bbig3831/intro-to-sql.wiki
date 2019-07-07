@@ -1,8 +1,8 @@
 Welcome to the **Introduction to SQL** wiki page! This page contains the syllabus used for the Arlington Public Library's introductory SQL course.
 
-## 1. Basic database concepts
+# 1. Basic database concepts
 
-### What is a database?
+## What is a database?
 
 A **database** is an organized collection of data, usually stored electronically on a desktop computer or a server. Databases can hold all sorts of data: weather data (daily temperature highs and lows), medical data (patients' blood pressure), business data (invoice numbers or sales). If you can think of a type of data, you can put it in a database!
 
@@ -15,19 +15,19 @@ A **database management system (DBMS)** is a software system that allows users t
 * `UPDATE` - Users can update or change existing data in the database. If John Doe wants to change his e-mail address on your website, an `UPDATE` operation can make that change
 * `DELETE` - Users can delete existing data. You're going off the grid and want to delete all your Facebook data. That's where a `DELETE` operation comes in!
 
-### What is a schema?
+## What is a schema?
 
 A **schema** defines the structures and rules inside a database. Think of a schema as like the blueprint of your house: you're not going to live in it, but it helps you see at a high level what your house looks like. Schemas define who has access to the data, what they can do, how the data is stored, and many other things.
 
-### What is a table?
+## What is a table?
 
 If you've seen a spreadsheet before, you've seen a table! A **table** is a structure that contains data across rows and columns (or fields). Tables are the most fundamental and useful of all database structures.
 
-### What is SQL?
+## What is SQL?
 
 The **Structured Query Language**, or SQL, is a standardized programming language used for interacting with databases. SQL allows users to perform the CRUD operations mentioned above. Although there are formally defined standards for SQL, there are many different dialects or flavors of SQL which all behave slightly differently. Basic CRUD functionality will mostly be the same, but what works in one SQL dialect may not work in others
 
-## 2. Selecting data from database tables
+# 2. Selecting data from database tables
 
 In order to start working with databases and the data within their tables, you'll need to be familiar with a slew of SQL keywords. Let's walk through what they are and how they work.
 
@@ -35,13 +35,13 @@ In order to start working with databases and the data within their tables, you'l
 
 Here is the layout of the example schema and tables we will be using in the course.
 
-### SELECT keyword
+## SELECT keyword
 
 The `SELECT` keyword is **the single most important SQL keyword you can know**. It is the heart and soul of any SQL query you write. Often coming along for the ride with `SELECT` is the special character `*`. This means **"all columns"**; you can use it if you don't want to specify the fields/columns you want to pull from a table. So instead of writing `SELECT name, address, city, ...`, you can just write `SELECT *`.
 
  `SELECT` is how you grab data from a database table, which brings us to our next keyword...
 
-### FROM keyword
+## FROM keyword
 
 If you want to `SELECT` data, you'll want to select it **_from_** a specific source. Let's say you're interested in customer data: you'll probably want to pull from a `customers` table. Or if you're looking at medical data, you may want to pull from a `surgeries` table. The `FROM` keyword identifies the database **table** from which you want to select data.
 
@@ -50,7 +50,7 @@ SELECT *
 FROM customers;
 ```
 
-### SELECT DISTINCT
+## SELECT DISTINCT
 
 `SELECT DISTINCT` does exactly what you probably think it does: it retrieves only the **unique** or **distinct** values for a particular field in a particular table.
 
@@ -63,7 +63,14 @@ FROM orders;
 
 You might find that people are buying all your paintings...or maybe they're only buying 2 or 3!
 
-### LIMIT keyword
+## Aliasing fields
+
+```SQL
+SELECT painting AS new_column_name
+FROM orders;
+```
+
+## LIMIT keyword
 
 It's very common to have database tables with millions or even billions of rows. In these cases, you may not be interested in the individual data but rather _what the data looks like_. This is there the `LIMIT` keyword comes in. Just like `DISTINCT`, the `LIMIT` keyword does exactly what you might expect it would do: it limits the results of your query to a specified subset of the entire table.
 
@@ -77,7 +84,7 @@ LIMIT 50; -- Only select the first 50 rows
 
 This subset of data allows us to explore what the `orders` table and data look like without having to worry about returning millions and millions of rows. The `LIMIT` keyword is useful in the first stages of data analysis.
 
-### ORDER BY clause
+## ORDER BY clause
 
 The `ORDER BY` clause allows you sort data in ascending or descending order across one or more columns. (If you have experience with Microsoft Excel, this is similar to the "filter" functionality.) Suppose you want to look at a list of customers in alphabetical order. We could write the following query.
 
@@ -105,13 +112,16 @@ ORDER BY customer_name ASC, order_amount DESC
 LIMIT 100;
 ```
 
-## 3. Filtering data
+# 3. Filtering data
 
 Where SQL starts to get really powerful is when you start looking at subsets of data. Patients over the age of 65, orders over $100, days with temperatures below freezing: these are all examples of data sets you can construct by filtering tables in your database. And filtering data starts with SQL's `WHERE` clause.
 
-### WHERE clause
+## WHERE clause
 
 You can use the `WHERE` clause in SQL to select a subset of data based on one or more logical conditions. This condition will evaluate to `TRUE` or `FALSE` for every row in the table and the relevant rows will be returned by your query.
+
+
+This is the query we could write to select all orders with a value of over $100.
 
 ```SQL
 SELECT *
@@ -119,20 +129,26 @@ FROM orders
 WHERE order_amount > 100;
 ```
 
+If we're analyzing medical data, we might be interested in pediatric patients (children). In this instance, we could filter our results to patients whose age is below 18.
+
 ```SQL
 SELECT *
 FROM patients
 WHERE age < 18;
 ```
 
+Or, if we're interested in finding information on a particular customer, such as their e-mail or mailing address, we could filter on a string value as well.
+
 ```SQL
 SELECT *
 FROM customers
 WHERE name = 'John Smith';
 ```
-#### AND keyword
+## AND keyword
 
-The `AND` keyword is one way of filtering by multiple logical conditions. All conditions combined with an `AND` keyword must evaluate to `TRUE` for the entire expression to be true. For example, let's say you're interested in male patients under the age of 30.
+The `AND` keyword is one way of filtering by multiple logical conditions. All conditions combined with an `AND` keyword must evaluate to `TRUE` for the entire expression to be true. 
+
+For example, let's say you're interested in male patients under the age of 30. We could capture this with the query below.
 
 ```SQL
 SELECT *
@@ -141,7 +157,11 @@ WHERE sex = 'Male'
     AND age < 30;
 ```
 
-#### OR keyword
+## OR keyword
+
+The `OR` keyword is another way of filtering by multiple logical conditions. Unlike the `AND` keyword, only **one** of the conditions combined with an `OR` keyword must be true for the entire expression to evaluate as `TRUE`. 
+
+Let's say we're interested in analyzing data on customers who live in certain Arlington area ZIP codes. We could write the following query.
 
 ```SQL
 SELECT *
@@ -150,7 +170,15 @@ WHERE zip_code = '22201'
     OR zip_code = '22203';
 ```
 
-#### IN keyword
+In this case, someone obviously can't live in two ZIP codes (unless they have two houses!) Therefore, living in either the 22201 ZIP code **OR** the 22203 ZIP code is sufficient to match our query. 
+
+As you can tell, combining values in this way can get tedious. Let's say you want to look at 10 or 20 different ZIP codes. Do you have to write `OR` 10 or 20 times? Thankfully, the answer to that question is no!
+
+## IN keyword
+
+If you have a long list of values you want to check for in a given field - like a list of names, IDs, codes - the SQL keyword `IN` is a huge help. The `IN` keyword is used in SQL to check the value of a given field against a finite list of values.
+
+We can use the `IN` keyword to rewrite the query we wrote in the last section.
 
 ```SQL
 SELECT *
@@ -158,9 +186,11 @@ FROM customers
 WHERE zip_code IN ('22201','22203');
 ```
 
-#### LIKE keyword
+Much cleaner to write and much easier to read!
 
-The `LIKE` keyword is used for pattern matching with strings. You can use it to search text fields for words contain specific characters or words. The two special characters that can be used with `LIKE` are the percentage sign `%`, which matches 0 or more instances of any given character, and the underscore `_`, which matches a single instance of any given character. These special characters are often called **wildcards**.
+## LIKE keyword
+
+The `LIKE` keyword is used for **case sensitive** pattern matching with strings. You can use it to search text fields for words contain specific characters or words. The two special characters that can be used with `LIKE` are the percentage sign `%`, which matches 0 or more instances of any given character, and the underscore `_`, which matches a single instance of any given character. These special characters are often called **wildcards**.
 
 This query searches for any senators whose first name begins with `Ben`. The `%` wildcard at the end means it will match the following, for example: `Ben`, `Benji`, `Benjamin`.
 
@@ -170,33 +200,87 @@ FROM senators
 WHERE first_name LIKE 'Ben%';
 ```
 
+This next query searches for any senators whose name has the letters `e` and `n` in the second and third positions and starts with any character. This would match `Ben` as well as `Jen` or `Jennifer`. **Note: since `_`  matches _any_ character, this pattern could also match something like `4enjamin`. PostgreSQL also has the `ILIKE` keyword, which performs _case insensitive_ matching. This keyword is not available in all SQL dialects.**
+
 ```SQL
 SELECT *
 FROM senators
 WHERE first_name LIKE '_en%';
 ```
 
-#### BETWEEN keyword
+## BETWEEN keyword
 
-## 4. Aggregating data
+Let's say you're interested in filtering data that is within a range of values, such as a range of ages or a range of dates. Instead of writing a very long list to use with the `IN` keyword, we can use the `BETWEEN` keyword to specify the start and end of the range we're interested in.
 
-### GROUP BY clause
-### Aggregate functions, basic - MIN, MAX, SUM, COUNT, AVG
+This query filters a table of patient data to only patients between the ages of 18 and 35.
 
-## 5. Joining data from multiple database tables
+```SQL
+SELECT *
+FROM patients
+WHERE age BETWEEN 18 AND 35;
+```
 
-### JOIN ON clause
-### Types of joins - LEFT, RIGHT, INNER, OUTER
+We can also `BETWEEN` to filter on dates. This query selects orders made during the month of June in 2019
 
-## 6. Basic query optimization, administrative tools (if time allows)
+```SQL
+SELECT *
+FROM orders
+WHERE order_date BETWEEN '2019-06-01' AND '2019-06-30';
+```
 
-### EXPLAIN keyword
-### ANALYZE keyword
-### information_schema schema - TABLES and COLUMNS tables
-### Sub-queries, temporary tables, and common table expressions
+## NOT keyword
 
-## 7. Resources
-### Library Resources
+The `NOT` keyword is a logical operator that inverts the logical conditions it's applied to. This can be useful if the list of your exclusion criteria - the things you **don't** want - is smaller than the list of your inclusion criteria, the things you **do** want.
+
+You could use the `NOT` keyword to find all your customers who don't live in the DC-Maryland-Virginia (DMV) region.
+
+```SQL
+SELECT *
+FROM customers
+WHERE state NOT IN ('VA','DC','MD');
+```
+
+# 4. Aggregating data
+
+## Aggregate functions, basic - MIN, MAX, SUM, COUNT, AVG
+
+So far, we've learned how to select data using `SELECT column FROM table_name` and how to filter data using the `WHERE` clause and various logical operators. Now, we'll move on to another strength of SQL, which is aggregating or grouping data for various calculations.
+
+Selecting and filtering data may get us the data we need, but it may not help us understand broader questions we may have. This is where **aggregate functions** such as `MAX` or `SUM` come in. These functions can be used over entire data sets - for example, if we wanted to know the average dollar amount of orders processed - or within subgroups of data, which is where the `GROUP BY` clause comes in.
+
+```SQL
+SELECT SUM(order_amount)
+FROM orders;
+```
+
+```SQL
+SELECT COUNT(customer_id)
+FROM customers;
+```
+
+As mentioned above, `*` is a special character which represents all fields in a given table. We can count all the rows in a given table using `*` in the following way.
+
+```SQL
+SELECT COUNT(*)
+FROM customers;
+```
+
+## GROUP BY clause
+
+# 5. Joining data from multiple database tables
+
+## JOIN ... ON clause
+## Types of joins - LEFT, RIGHT, INNER, OUTER
+
+# 6. Basic query optimization, administrative tools
+
+## EXPLAIN keyword
+## ANALYZE keyword
+## information_schema schema - TABLES and COLUMNS tables
+## Sub-queries, temporary tables, and common table expressions
+
+# 7. Resources
+## Library Resources
 The library has a number of resources which you can use to continue to learn SQL. These include the following books:
 
 * [SQL for Dummies](https://libcat.arlingtonva.us/Record/.b20616727?searchId=18156584&recordIndex=1&page=1)
@@ -207,13 +291,13 @@ The library has a number of resources which you can use to continue to learn SQL
 
 There are many SQL courses on [Lynda.com](http://library.arlingtonva.libguides.com/aboutlynda) as well.
 
-### Internet Resources
+## Internet Resources
 
 You can execute SQL queries interactively in the online editors below.
 * [W3 Schools SQL Tryit Editor](https://www.w3schools.com/sql/trysql.asp?filename=trysql_asc)
 * [SQL Fiddle](http://sqlfiddle.com/)
 
-### SQL Dialects
+## SQL Dialects
 
 The following websites have information on getting set up with some of the various SQL dialects. **(This list is not exhaustive.)**
 
@@ -227,7 +311,7 @@ The following websites have information on getting set up with some of the vario
 * [Redis](https://redis.io/)
 * [Oracle](https://www.oracle.com/database/) - **Not free**
 
-### Query Editors
+## Query Editors
 
 The following software/integrated development environments (IDEs) can be used to interact with databases via a graphiacal user interface (GUI).  **(This list is not exhaustive.)**
 
