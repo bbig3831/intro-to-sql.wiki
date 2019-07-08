@@ -63,7 +63,9 @@ FROM orders;
 
 You might find that people are buying all your paintings...or maybe they're only buying 2 or 3!
 
-## Aliasing fields
+## Aliasing fields and tables
+
+SQL also allows you to **alias**, or rename, fields and tables to whatever name you wish. Usually this is done to prevent name conflicts (i.e. two different tables have fields with the same name) or for legibility (e.g.  changing `order_amount` to `Order Amount`, which is more "human-readable").
 
 ```SQL
 SELECT painting AS new_column_name
@@ -248,34 +250,82 @@ So far, we've learned how to select data using `SELECT column FROM table_name` a
 
 Selecting and filtering data may get us the data we need, but it may not help us understand broader questions we may have. This is where **aggregate functions** such as `MAX` or `SUM` come in. These functions can be used over entire data sets - for example, if we wanted to know the average dollar amount of orders processed - or within subgroups of data, which is where the `GROUP BY` clause comes in.
 
+The following query would help us determine what our total sales amount is.
+
 ```SQL
-SELECT SUM(order_amount)
+SELECT SUM(order_amount) AS total_order_amount
 FROM orders;
 ```
 
+And this query helps us count the total number of customers we have.
+
 ```SQL
-SELECT COUNT(customer_id)
+SELECT COUNT(customer_id) AS number_of_customers
 FROM customers;
 ```
 
 As mentioned above, `*` is a special character which represents all fields in a given table. We can count all the rows in a given table using `*` in the following way.
 
 ```SQL
-SELECT COUNT(*)
+SELECT COUNT(*) AS number_of_customers
 FROM customers;
 ```
 
 ## GROUP BY clause
 
+The `GROUP BY` clause is another one of SQL's powerful features. It allows users to specify the groups or subgroups they wish to use for aggregating data. We can use the `GROUP BY` clause to aggregate data by day of the week, by client, or by client **AND** by day of the week. The sky is the limit!
+
+```SQL
+-- Grouped by date only
+SELECT 
+    order_date,
+    sum(order_amount) AS total_order_amount
+FROM orders
+GROUP BY order_date;
+
+-- Grouped by customer only
+SELECT
+    customer_id,
+    sum(order_amount) AS total_order_amount
+FROM orders
+GROUP BY order_date;
+
+-- Grouped by customer AND date
+SELECT
+    customer_id,
+    order_date,
+    sum(order_amount) AS total_order_amount
+FROM orders
+GROUP BY customer_id, order_date;
+```
+
 # 5. Joining data from multiple database tables
 
+One of the primary selling points of storing data in databases - as opposed to raw files or Excel spreadsheets - is the ability to **link data across tables**. SQL's `JOIN` clauses allows users to link data based on **keys** - a common field in two or more tables - as well as other, more generic join conditions. There are several different types of joins as well, which we'll explore more below. First, we'll look at the general structure of the `JOIN` clause
+
 ## JOIN ... ON clause
+
+SQL's `JOIN` clause takes the following form.
+
+```SQL
+SELECT ... -- Put columns here
+FROM table_1 t1 -- Table alias
+JOIN table_2 t2 ON t1.join_field = t2.join_field -- Join on common field;
+```
+
+The two tables are aliased and then connected by one or more fields in each table. **These fields are not required to have the same names.** For example, there might be a field named `id` in the `customers` table, but this field is called `customer_id` in the `orders` table.
+
 ## Types of joins - LEFT, RIGHT, INNER, OUTER
+
+There are four types of basic joins to be familiar with. Some SQL dialects have other types of joins, but these are fairly consistent across SQL dialects
+
 
 # 6. Basic query optimization, administrative tools
 
-## EXPLAIN keyword
-## ANALYZE keyword
+## EXPLAIN and EXPLAIN ANALYZE keywords
+
+The `EXPLAIN` keyword is used 
+
 ## information_schema schema - TABLES and COLUMNS tables
 ## Sub-queries, temporary tables, and common table expressions
 
