@@ -1,0 +1,1 @@
+1. [Basic database concepts](https://github.com/bbig3831/intro-to-sql/wiki/Introduction-to-SQL#1-basic-database-concepts)
