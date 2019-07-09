@@ -324,10 +324,55 @@ There are four types of basic joins to be familiar with. Some SQL dialects have 
 
 ## EXPLAIN and EXPLAIN ANALYZE keywords
 
-The `EXPLAIN` keyword is used 
+SQL is a **declarative** programming language. In other words, SQL is how you tell the database engine or software _what_ to do; the database engine figures out _how_ to execute the query under the hood. This can involve steps such as search, sorting, joining various tables. The "how" of query execution is referred to as the **query plan**. It lays out the process your database software will execute to return the results of your query.
+
+The `EXPLAIN` keyword is used to return the query plan for a given statement. This can be particularly useful when debugging slow or inefficient queries. You can use it by putting it immediately before the query of interest.
+
+```SQL
+EXPLAIN
+SELECT 
+    c.customer_name,
+    SUM(o.order_amount) AS total_order_amount
+FROM orders o
+INNER JOIN customers c
+    ON o.customer_id = c.id
+WHERE c.customer_name LIKE '%n'
+GROUP BY c.customer_name;
+```
+
+However, the `EXPLAIN` statement does not execute the query automatically. To execute the query in addition to returning its query plan, we can use the `ANALYZE` keyword modifier in our `EXPLAIN` statements.
+
+```SQL
+EXPLAIN ANALYZE
+SELECT 
+    c.customer_name,
+    SUM(o.order_amount) AS total_order_amount
+FROM orders o
+INNER JOIN customers c
+    ON o.customer_id = c.id
+WHERE c.customer_name LIKE '%n'
+GROUP BY c.customer_name;
+```
+
+Query plans can be intimidating and difficult to understand at first. But there are tools available to help you make sense of them. [Depesz.com](https://explain.depesz.com/) allows you to copy and paste PostgreSQL query plans and it will translate them for you. Some SQL clients such as MySQL Workbench have visual `EXPLAIN` tools as well.
 
 ## information_schema schema - TABLES and COLUMNS tables
-## Sub-queries, temporary tables, and common table expressions
+
+Sometimes you are dropped into a database environment with no help at all. You don't know which way is up and which way is down, which table is what, or what the heck is in all the different fields. The `information_schema` can be a roadmap for you as you explore a new database.
+
+`information_schema` is a **metadata** schema - in other words, it contains data _about_ your data. It comes pre-baked with most SQL software and contains many useful tables. In particular, the `TABLES` table and the `COLUMNS` table can be quite handy. The `TABLES` table contains information about all the tables across the schemas contained in a database, including table names and relevant timestamps (e.g. when it was created or modified). Take a look for yourself! 
+
+```SQL
+SELECT *
+FROM information_schema.TABLES;
+```
+
+The `COLUMNS` table contains information that's one level deeper, namely information about the columns across the tables in the database. This includes column names and data types.
+
+```SQL
+SELECT *
+FROM information_schema.COLUMNS
+```
 
 # 7. Resources
 ## Library Resources
