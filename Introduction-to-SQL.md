@@ -1,4 +1,25 @@
-Welcome to the **Introduction to SQL** wiki page! This page contains the syllabus used for the Arlington Public Library's introductory SQL course.
+Welcome to the **Introduction to SQL** wiki page! This page contains the syllabus used for the Arlington Public Library's introductory SQL course. 
+
+The URL for this page is https://github.com/bbig3831/intro-to-sql/wiki/Introduction-to-SQL
+
+# 0. Setup
+
+1. Navigate to this link to get the sample data: https://raw.githubusercontent.com/bbig3831/intro-to-sql/master/sample_data.sql
+2. Copy all the text in the window (you can use **Ctrl + A** and then **Ctrl + C**).
+3. Open up [SQL Fiddle](http://sqlfiddle.com) in a separate browser window.
+4. Set your language as **PostgreSQL 9.6**.
+
+![Pick PostgreSQL 9.6](https://raw.githubusercontent.com/bbig3831/intro-to-sql/master/sql_language.png)
+
+5. Paste the copied text into the panel on the left-hand side.
+![Paste the copied text into the panel](https://raw.githubusercontent.com/bbig3831/intro-to-sql/master/sample_data_ddl.png)
+
+
+6. Click on the button that says **Build Schema**.
+
+![Build schema](https://raw.githubusercontent.com/bbig3831/intro-to-sql/master/buidl_schema.png)
+
+7. Check that you see a banner with a green check mark that says **Schema Ready**.
 
 # 1. Basic database concepts
 
