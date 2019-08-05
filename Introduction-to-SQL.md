@@ -21,6 +21,10 @@ The URL for this page is https://github.com/bbig3831/intro-to-sql/wiki/Introduct
 
 7. Check that you see a banner with a green check mark that says **Schema Ready**.
 
+If you would like to look at the structure of the tables we'll be looking at, please use the following link to open an interactive diagram: https://dbdiagram.io/d/5d477fafced98361d6dd4996 . 
+
+![Diagram of sample data tables for SQL course](https://raw.githubusercontent.com/bbig3831/intro-to-sql/master/database-schema-diagram.png)
+
 # 1. Basic database concepts
 
 ## What is a database?
