@@ -331,17 +331,55 @@ SQL's `JOIN` clause takes the following form.
 ```SQL
 SELECT ... -- Put columns here
 FROM table_1 t1 -- Table alias
-JOIN table_2 t2 ON t1.join_field = t2.join_field -- Join on common field;
+JOIN table_2 t2 ON t1.join_field = t2.join_field -- Join on some condition or common field
 ```
 
 The two tables are aliased and then connected by one or more fields in each table. **These fields are not required to have the same names.** For example, there might be a field named `id` in the `customers` table, but this field is called `customer_id` in the `orders` table.
 
-## Types of joins - LEFT, RIGHT, INNER, OUTER
+One way of thinking about how joins work is by thinking of common sets of data between two tables. We'll walk through this in a few examples of different joins.
 
-There are four types of basic joins to be familiar with. Some SQL dialects have other types of joins, but these are fairly consistent across SQL dialects
+### INNER JOIN
+
+If you have two tables - Table 1 and Table 2 (or A and B, as you like ) - an `INNER JOIN` only takes data that is common to both **based on the join condition**. 
+
+With regards to our examples of customers and orders, we could use an inner join to only get information on customers who've made a purchase.
+
+```
+SELECT *
+FROM customers c
+INNER JOIN orders o ON c.id = o.customer_id;
+``` 
+
+In this query, we'll only pull customers from the `customers` table **if there's a matching customer ID in the `orders` table.** This is due to the condition `c.id = o.customer_id`;
+
+Below is an animation showing how this works with data on cities attacked by Godzilla!
+
+![Inner join animation](https://raw.githubusercontent.com/bbig3831/intro-to-sql/master/inner-join.gif)
+
+_Credit to Randy Au (https://towardsdatascience.com/can-we-stop-with-the-sql-joins-venn-diagrams-insanity-16791d9250c3)_
+
+### LEFT JOIN
+A `LEFT JOIN` takes **all** data from the "left-hand table" (the one in the `FROM` clause) and any data from the table in the `JOIN` clause where the join condition is satisfied.
+
+Continuing with our example above, if we joined `customers` and `orders` with a `LEFT JOIN`, we could see the paintings bought by each of our customers.
+
+```
+SELECT *
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+ORDER BY c.id -- Just to format things nicely;
+``` 
+
+You should notice that some customers have values of `NULL` for fields that come from the `orders` table. This means that **no data matched our join condition.** The animation below shows another example of this going on.
+
+![Animation of SQL's left join](https://raw.githubusercontent.com/bbig3831/intro-to-sql/master/left-join.gif)
+
+_Credit to Randy Au (https://towardsdatascience.com/can-we-stop-with-the-sql-joins-venn-diagrams-insanity-16791d9250c3)_
 
 
-# 6. Basic query optimization, administrative tools
+You can also use `RIGHT JOIN` for a query clause - it works in the same way a `LEFT JOIN` statement does - but these are rarely seen in the wild. There are a few other types of joins - cross joins, outer joins, full joins, lateral joins - but these are more complex and outside the scope of this course.
+
+# 6. Basic administrative tools
 
 ## EXPLAIN and EXPLAIN ANALYZE keywords
 
