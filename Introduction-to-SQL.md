@@ -82,7 +82,7 @@ FROM customers;
 Imagine you're an artist who sells 10 different paintings. You'd like to know which paintings people are buying. We can write the following query to figure this out.
 
 ```SQL
-SELECT DISTINCT painting
+SELECT DISTINCT painting_name
 FROM orders;
 ```
 
@@ -93,7 +93,7 @@ You might find that people are buying all your paintings...or maybe they're only
 SQL also allows you to **alias**, or rename, fields and tables to whatever name you wish. Usually this is done to prevent name conflicts (i.e. two different tables have fields with the same name) or for legibility (e.g.  changing `order_amount` to `Order Amount`, which is more "human-readable").
 
 ```SQL
-SELECT painting AS new_column_name
+SELECT painting_name AS new_column_name
 FROM orders;
 ```
 
@@ -116,9 +116,9 @@ This subset of data allows us to explore what the `orders` table and data look l
 The `ORDER BY` clause allows you sort data in ascending or descending order across one or more columns. (If you have experience with Microsoft Excel, this is similar to the "filter" functionality.) Suppose you want to look at a list of customers in alphabetical order. We could write the following query.
 
 ```SQL
-SELECT customer_name
+SELECT last_name, first_name
 FROM customers
-ORDER BY customer_name ASC; -- Sorted A-Z, use ORDER BY ... DESC to sort Z-A
+ORDER BY last_name ASC; -- Sorted A-Z, use ORDER BY ... DESC to sort Z-A
 ```
 
 Or if you wanted to see the largest orders to date, we could write:
@@ -133,9 +133,12 @@ LIMIT 100;
 Or if we wanted to see the largest orders for each customer, we could write:
 
 ```SQL
-SELECT customer_name, 
+SELECT 
+    customer_id, 
+    painting_name,
+    order_amount 
 FROM orders
-ORDER BY customer_name ASC, order_amount DESC
+ORDER BY customer_id ASC, order_amount DESC
 LIMIT 100;
 ```
 
@@ -169,7 +172,7 @@ Or, if we're interested in finding information on a particular customer, such as
 ```SQL
 SELECT *
 FROM customers
-WHERE name = 'John Smith';
+WHERE first_name = 'John';
 ```
 ## AND keyword
 
@@ -219,19 +222,19 @@ Much cleaner to write and much easier to read!
 
 The `LIKE` keyword is used for **case sensitive** pattern matching with strings. You can use it to search text fields for words contain specific characters or words. The two special characters that can be used with `LIKE` are the percentage sign `%`, which matches 0 or more instances of any given character, and the underscore `_`, which matches a single instance of any given character. These special characters are often called **wildcards**.
 
-This query searches for any senators whose first name begins with `Ben`. The `%` wildcard at the end means it will match the following, for example: `Ben`, `Benji`, `Benjamin`.
+This query searches for any customers whose first name begins with `Ben`. The `%` wildcard at the end means it will match the following, for example: `Ben`, `Benji`, `Benjamin`.
 
 ```SQL
 SELECT *
-FROM senators
+FROM customers
 WHERE first_name LIKE 'Ben%';
 ```
 
-This next query searches for any senators whose name has the letters `e` and `n` in the second and third positions and starts with any character. This would match `Ben` as well as `Jen` or `Jennifer`. **Note: since `_`  matches _any_ character, this pattern could also match something like `4enjamin`. PostgreSQL also has the `ILIKE` keyword, which performs _case insensitive_ matching. This keyword is not available in all SQL dialects.**
+This next query searches for any customers whose name has the letters `e` and `n` in the second and third positions and starts with any character. This would match `Ben` as well as `Jen` or `Jennifer`. **Note: since `_`  matches _any_ character, this pattern could also match something like `4enjamin`. PostgreSQL also has the `ILIKE` keyword, which performs _case insensitive_ matching. This keyword is not available in all SQL dialects.**
 
 ```SQL
 SELECT *
-FROM senators
+FROM customers
 WHERE first_name LIKE '_en%';
 ```
 
@@ -285,7 +288,7 @@ FROM orders;
 And this query helps us count the total number of customers we have.
 
 ```SQL
-SELECT COUNT(customer_id) AS number_of_customers
+SELECT COUNT(id) AS number_of_customers
 FROM customers;
 ```
 
@@ -351,16 +354,30 @@ With regards to our examples of customers and orders, we could use an inner join
 ```
 SELECT *
 FROM customers c
-INNER JOIN orders o ON c.id = o.customer_id;
+INNER JOIN orders o ON c.id = o.customer_id
+ORDER BY c.id;
 ``` 
 
-In this query, we'll only pull customers from the `customers` table **if there's a matching customer ID in the `orders` table.** This is due to the condition `c.id = o.customer_id`;
+In this query, we'll only pull customers from the `customers` table **if there's a matching customer ID in the `orders` table.** This is due to the condition `c.id = o.customer_id`. However, you should notice some duplicates. Why are they there? They're in our resulting table because there multiple rows where our join condition is true.
 
 Below is an animation showing how this works with data on cities attacked by Godzilla!
 
 ![Inner join animation](https://raw.githubusercontent.com/bbig3831/intro-to-sql/master/inner-join.gif)
 
 _Credit to Randy Au (https://towardsdatascience.com/can-we-stop-with-the-sql-joins-venn-diagrams-insanity-16791d9250c3)_
+
+To get one row for each customer, we can use what's called a **subquery**, or a query within another query.
+
+```
+SELECT *
+FROM customers c
+INNER JOIN (
+  SELECT DISTINCT customer_id
+  FROM orders
+  ) o ON c.id = o.customer_id
+ORDER BY c.id;
+``` 
+
 
 ### LEFT JOIN
 A `LEFT JOIN` takes **all** data from the "left-hand table" (the one in the `FROM` clause) and any data from the table in the `JOIN` clause where the join condition is satisfied.
@@ -370,7 +387,10 @@ Continuing with our example above, if we joined `customers` and `orders` with a 
 ```
 SELECT *
 FROM customers c
-LEFT JOIN orders o ON c.id = o.customer_id
+LEFT JOIN (
+  SELECT DISTINCT customer_id
+  FROM orders
+  ) o ON c.id = o.customer_id
 ORDER BY c.id -- Just to format things nicely;
 ``` 
 
