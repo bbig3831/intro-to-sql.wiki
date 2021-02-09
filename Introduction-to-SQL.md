@@ -196,8 +196,8 @@ Let's say we're interested in analyzing data on customers who live in certain Ar
 ```SQL
 SELECT *
 FROM customers
-WHERE zip_code = '22201'
-    OR zip_code = '22203';
+WHERE zip = '22201'
+    OR zip = '22203';
 ```
 
 In this case, someone obviously can't live in two ZIP codes (unless they have two houses!) Therefore, living in either the 22201 ZIP code **OR** the 22203 ZIP code is sufficient to match our query. 
@@ -213,7 +213,7 @@ We can use the `IN` keyword to rewrite the query we wrote in the last section.
 ```SQL
 SELECT *
 FROM customers
-WHERE zip_code IN ('22201','22203');
+WHERE zip IN ('22201','22203');
 ```
 
 Much cleaner to write and much easier to read!
@@ -414,13 +414,13 @@ The `EXPLAIN` keyword is used to return the query plan for a given statement. Th
 ```SQL
 EXPLAIN
 SELECT 
-    c.customer_name,
+    c.first_name,
     SUM(o.order_amount) AS total_order_amount
 FROM orders o
 INNER JOIN customers c
     ON o.customer_id = c.id
-WHERE c.customer_name LIKE '%n'
-GROUP BY c.customer_name;
+WHERE c.first_name LIKE '%n'
+GROUP BY c.first_name;
 ```
 
 However, the `EXPLAIN` statement does not execute the query automatically. To execute the query in addition to returning its query plan, we can use the `ANALYZE` keyword modifier in our `EXPLAIN` statements.
@@ -428,13 +428,13 @@ However, the `EXPLAIN` statement does not execute the query automatically. To ex
 ```SQL
 EXPLAIN ANALYZE
 SELECT 
-    c.customer_name,
+    c.first_name,
     SUM(o.order_amount) AS total_order_amount
 FROM orders o
 INNER JOIN customers c
     ON o.customer_id = c.id
-WHERE c.customer_name LIKE '%n'
-GROUP BY c.customer_name;
+WHERE c.first_name LIKE '%n'
+GROUP BY c.first_name;
 ```
 
 Query plans can be intimidating and difficult to understand at first. But there are tools available to help you make sense of them. [Depesz.com](https://explain.depesz.com/) allows you to copy and paste PostgreSQL query plans and it will translate them for you. Some SQL clients such as MySQL Workbench have visual `EXPLAIN` tools as well.
@@ -499,3 +499,4 @@ The following software/integrated development environments (IDEs) can be used to
 * [MySQL Workbench](https://www.mysql.com/products/workbench/) - **Only supports MySQL**
 * [SQL Workbench](http://www.sql-workbench.eu/)
 * [Sequel Pro](https://sequelpro.com) - **Mac only; only supports MySQL**
+* [DataGrip](https://www.jetbrains.com/datagrip/) - **Paid, but free options available**
